@@ -1,6 +1,9 @@
 <script setup>
 import { RouterView,RouterLink, useRouter } from 'vue-router';
 import { ref } from 'vue';
+import {changePasswordApi} from '@/api/user'
+import {useSidebarStore} from '@/store/user'
+const useSidebar = useSidebarStore()
 const oldPassword = ref('')
 const newPaaword = ref('')
 const newPaawords = ref('')
@@ -10,27 +13,41 @@ const mistiff = ref(null)
 const newstyles = ref(null)
 const mistiss = ref(null)
 const news = ref(null)
-const Comfirm = (e)=>{
+
+const Comfirm = async()=>{
     mistiff.value.style.display='none'
     mistiss.value.style.display='none'
     newstyle.value.style.border='1px solid black'
     newstyles.value.style.border='1px solid black'
     news.value.style.border='1px solid black'
 
-    if(newPaaword.value ===newPaawords.value && oldPassword.value!==newPaaword.value){
-        router.push('/Account/Password/PasswordChangeSuccessfully')
-    }
+    
+    
     if(newPaaword.value===oldPassword.value){
         newstyle.value.style.border='1px solid red'
         news.value.style.border='1px solid red'
         mistiff.value.style.display = 'block'
         return
     }
-    if(newPaaword.value!==newPaawords){
+    if(newPaaword.value!==newPaawords.value){
         newstyles.value.style.border='1px solid red'
         newstyle.value.style.border='1px solid red'
         mistiss.value.style.display = 'block'
+        return
     }
+    const res = await changePasswordApi({
+        oldpassword:oldPassword.value,
+        newpassword:newPaaword.value
+    })
+    if(res.data.code==='200'){ 
+        router.push('/Account/Password/PasswordChangeSuccessfully')
+    
+    }
+    else{
+        news.value.style.border='1px solid red'
+
+    }
+     
 
 }
     
@@ -70,7 +87,7 @@ const Comfirm = (e)=>{
 .body{
     position: fixed;
     top: 240px;
-    left: 250px;
+    left:  v-bind('useSidebar.left');
     width: 100%;
     height: 660px;
      

@@ -18,6 +18,9 @@ import contacts from '@/pages/Contacts.vue'
 import logoutConfirm from '@/pages/dialog/LogoutConfirm.vue'
 import forgotPassword from '@/pages/dialog/ForgotPassword.vue'
 import passwordChangeSuccessfully from '@/pages/dialog/PasswordChangeSuccessfully.vue'
+import ChangePhoneNumber from '@/pages/dialog/changePhoneNumber.vue'
+import AddUnitf from '@/pages/dialog/addUnitf.vue'
+import AddUnits from '@/pages/dialog/addUnits.vue'
 const router = createRouter({
     history:createWebHashHistory(),//路由器的工作模式
     routes:[//一个一个的路由规则
@@ -30,7 +33,23 @@ const router = createRouter({
                  
                 {
                 path:'basicInformation',
-                component:BasicInformation
+                component:BasicInformation,
+                children:[
+                    {
+                        path:'changePhoneNumber',
+                        component:ChangePhoneNumber
+                    },
+                    {
+                        path:'addUnitf',
+                        component:AddUnitf,
+                        children:[
+                            {
+                                path:'addUnits',
+                                component:AddUnits
+                        }
+                    ]
+                    }
+                ]
                 },
                 {
                     path:'ChangeAvatar',

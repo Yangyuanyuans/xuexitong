@@ -1,6 +1,8 @@
 <script setup>
 import cha from '@/assets/images/cha.png'
 import router from '@/router';
+import {useSidebarStore} from '@/store/user'
+const useSidebar = useSidebarStore()
 
     
 </script>
@@ -26,7 +28,7 @@ import router from '@/router';
 .body{
     position: fixed;
     top: 240px;
-    left: 250px;
+    left:  v-bind('useSidebar.left');
     width: 100%;
     height: 790px;
     

@@ -1,5 +1,5 @@
 <script setup>
-
+import { ref } from 'vue'
 import s1 from '@/assets/images/s1.png'
 import s2 from '@/assets/images/s2.png'
 import s3 from '@/assets/images/s3.png'
@@ -10,10 +10,33 @@ import s7 from '@/assets/images/s7.png'
 import s8 from '@/assets/images/s8.png'
 import s9 from '@/assets/images/s9.png'
 import s10 from '@/assets/images/s10.png'
-import left from '@/assets/images/left.png'
+import left from '@/assets/images/left1.png'
+import right from '@/assets/images/right.png'
 import { RouterView,RouterLink } from 'vue-router'
 import { useAvaterStore } from '@/store/user'
 const AvatarStore = useAvaterStore()
+import {useSidebarStore} from '@/store/user'
+const useSidebar = useSidebarStore()
+const count = ref(0)
+const leftf =()=>{
+    if(count.value%2!==0){
+        useSidebar.left='250px'
+        AvatarStore.leftsf=left
+        useSidebar.with='200px'
+        useSidebar.juli='160px'
+
+    }
+    else{
+        useSidebar.left='150px'
+        AvatarStore.leftsf=right
+        useSidebar.with='120px'
+        useSidebar.juli='80px'
+
+
+    }
+    count.value++
+}
+     
 
      
 </script>
@@ -64,7 +87,7 @@ const AvatarStore = useAvaterStore()
             </RouterLink>
             <div class="item-f">
                 
-                <div class="item-f-position"><img  class="item-f-sise" :src='left'></div>
+                <div class="item-f-position" @click="leftf"><img  class="item-f-sise" :src='AvatarStore.leftsf'></div>
             </div>
 
         </div>
@@ -81,7 +104,7 @@ const AvatarStore = useAvaterStore()
     border-radius: 10px;
 
     height: 790px;
-    width: 200px;
+    width: v-bind('useSidebar.with');
     background-color: rgb(77,88,181 );
 }
 .top{
@@ -138,12 +161,13 @@ const AvatarStore = useAvaterStore()
     height: 35px;
      
      
-    padding-left: 160px;
+    padding-left:v-bind('useSidebar.juli');
 
 }
 .item-f-position{
-    width: 40px;
+    width: 35px;
     height: 35px;
+     
     
 
 }

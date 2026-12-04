@@ -1,6 +1,7 @@
-<script>
+<script setup>
 import { RouterView,RouterLink } from 'vue-router';
-    
+import {useSidebarStore} from '@/store/user'
+const useSidebar = useSidebarStore()  
 </script>
 
 <template>
@@ -23,7 +24,7 @@ import { RouterView,RouterLink } from 'vue-router';
 .body{
     position: fixed;
     top: 240px;
-    left: 250px;
+    left:  v-bind('useSidebar.left');
     width: 100%;
     height: 660px;
      

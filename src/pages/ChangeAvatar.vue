@@ -14,6 +14,8 @@
 <script setup>
 import { useAvaterStore } from '@/store/user';
 const AvatarStore = useAvaterStore()
+import {useSidebarStore} from '@/store/user'
+const useSidebar = useSidebarStore()
 const AvatarChange = (e)=>{
     const file  = e.target.files[0]
     if(!file){
@@ -34,7 +36,7 @@ const AvatarChange = (e)=>{
 .body{
     position: fixed;
     top: 240px;
-    left: 250px;
+    left: v-bind('useSidebar.left');
     width: 100%;
     height: 660px;
      

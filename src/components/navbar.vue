@@ -19,7 +19,9 @@ import DownImange from '@/assets/images/down.png'
 import { RouterView,RouterLink } from 'vue-router';
 import {useAvaterStore} from '@/store/user'
 const AvatarStore = useAvaterStore()
+ 
      
+
 </script>
 
 
